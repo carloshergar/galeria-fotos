@@ -1,0 +1,355 @@
+/* reseteo del cualquier formato existente */
+* 
+{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* espacio al rededor de la pagina web */
+body 
+{
+    padding: 20px;
+    color: #fff;
+    background-color: rgb(88, 88, 56);
+}
+
+/* hago que las imagenes ocupen todo el espacio del div.
+object-fit: cover; recorta la imagen para que mantenga la proporción
+display: block; elimina espacio despues de la imagen
+*/
+img 
+{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* pongo espacio entre secciones */
+.seccion-galeria 
+{
+    margin-top: 40px;
+}
+
+/* quita el primer margin para que no se sume al padding */
+.seccion-galeria:first-child 
+{
+    margin-top: 0;
+}
+
+/* cajita donde pongo texto abajo de las fotos
+espacio para que el texto no quede al borde
+le pongo color al fondo y texto
+*/
+.pie-foto 
+{
+    padding: 8px 10px;
+    background-color: #ffe3e3;
+    color: #000;
+}
+
+
+/* ----------- tarjetas (flex y grid) ----------- */
+
+/*  display: flex; cada tarjeta es a su vez un contenedor flexible vertical
+    flex-direction: column; apilar la imagen arriba y el .pie-foto debajo
+    overflow: hidden; recorta lo que sobresalga
+*/
+.flex-item,
+.grid-item 
+{
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+/* primero se reserva el espacio que necesita .pie-foto
+sin min-height: 0 la imagen puede "resistirse" a encogerse y empujar o cortar el pie de foto
+height: auto evita que img { height: 100%; } interfiera
+*/
+.flex-item > img,
+.grid-item > img 
+{
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
+
+
+/* ----------- flexbox ----------- */
+
+/*  display: flex;
+    flex-wrap: wrap; cuando una fila se llena, las siguientes tarjetas salten a la línea de abajo
+    gap: 15px; separación entre filas y columnas
+    margin-top: 15px; separa seccion del h3
+*/
+.galeria-flex 
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* fila 1: cuadro + rectangulo + cuadro */
+.flex-item.f-pequena 
+{
+    flex: 0 0 calc((100% - 30px) * 0.22);
+    height: 350px;
+}
+
+.flex-item.f-ancha-top 
+{
+    flex: 0 0 calc((100% - 30px) * 0.56);
+    height: 350px;
+}
+
+/* fila 2: rectangulo grande + rectangulo alto + rectangulo alto */
+.flex-item.f-grande 
+{
+    flex: 0 0 calc((100% - 30px) * 0.44);
+    height: 600px;
+}
+
+.flex-item.f-alta 
+{
+    flex: 0 0 calc((100% - 30px) * 0.28);
+    height: 600px;
+}
+
+/* fila 3: cuadro + cuadro + rectangulo */
+.flex-item.f-corta 
+{
+    flex: 0 0 calc((100% - 30px) * 0.26);
+    height: 250px;
+}
+
+.flex-item.f-ancha-bottom 
+{
+    flex: 0 0 calc((100% - 30px) * 0.48);
+    height: 250px;
+}
+
+
+/* ----------- grid ----------- */
+/*  repeat(3, 1fr): 3 columnas iguales
+    grid-template-rows: la altura 375px, 180px y 500px.
+    gap: separación entre celdas.
+*/
+.galeria-grid 
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 375px 180px 500px;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+/* columna 1, fila 1 */
+.g-izq-grande 
+{
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+/*  display: grid; para que los cuadros pequeños puedan estar arriba del rectangulo 
+    grid-template-columns: 1fr 1fr; da forma a los cuadrados
+    grid-template-rows: 1fr 1fr; da forma a los cuadrados
+    gap: 15px;
+*/
+.g-centro-bloque 
+{
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 15px;
+}
+
+.g-centro-rect 
+{
+    grid-column: 1 / -1;
+}
+
+.g-der-alta 
+{
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+.g-fila-media 
+{
+    grid-column: auto;
+    grid-row: 2 / 3;
+}
+
+.g-fondo-ancho 
+{
+    grid-column: 1 / -1;
+    grid-row: 3 / 4;
+}
+
+
+/* media queries */
+/* tablet */
+@media (max-width: 900px) 
+{
+    /* para flex */
+    /* flex: 0 0 calc((100% - 15px) / 2); para que entren 2 fotos por fila */
+    .galeria-flex > .flex-item.f-pequena,
+    .galeria-flex > .flex-item.f-corta,
+    .galeria-flex > .flex-item.f-alta 
+    {
+        flex: 0 0 calc((100% - 15px) / 2);
+        height: 190px;
+    }
+
+    /* flex: 0 0 100%; ponemos una foto por fila*/
+    .galeria-flex > .flex-item.f-ancha-top,
+    .galeria-flex > .flex-item.f-grande,
+    .galeria-flex > .flex-item.f-ancha-bottom 
+    {
+        flex: 0 0 100%;
+        height: 170px;
+    }
+
+    /* ordeno las fotos para que no queden huecos en blanco */
+    .galeria-flex > .flex-item:nth-child(1) { order: 1; }
+    .galeria-flex > .flex-item:nth-child(3) { order: 2; }
+    .galeria-flex > .flex-item:nth-child(2) { order: 3; }
+    .galeria-flex > .flex-item:nth-child(5) { order: 4; }
+    .galeria-flex > .flex-item:nth-child(6) { order: 5; }
+    .galeria-flex > .flex-item:nth-child(4) { order: 6; }
+    .galeria-flex > .flex-item:nth-child(7) { order: 7; }
+    .galeria-flex > .flex-item:nth-child(8) { order: 8; }
+    .galeria-flex > .flex-item:nth-child(9) { order: 9; }
+
+    
+    /* para grid */
+    .galeria-grid 
+    {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows:
+            120px
+            110px 110px
+            120px
+            110px 110px
+            120px;
+        grid-template-areas:
+            "larga1 larga1"
+            "alta1  peq1"
+            "alta1  peq2"
+            "larga2 larga2"
+            "apil1  alta2"
+            "apil2  alta2"
+            "larga3 larga3";
+    }
+
+    /* el bloque central desaparece como caja: sus hijos pasan a ser hijos directos del grid */
+    .g-centro-bloque 
+    {
+        display: contents;
+    }
+
+    /* anulo las posiciones de escritorio para que grid-area funcione */
+    .g-izq-grande,
+    .g-mini-1,
+    .g-mini-2,
+    .g-centro-rect,
+    .g-der-alta,
+    .g-fila-media,
+    .g-fondo-ancho 
+    {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .g-izq-grande  { grid-area: larga1; }
+    .g-mini-1      { grid-area: alta1; }
+    .g-mini-2      { grid-area: peq1; }
+    .g-centro-rect { grid-area: peq2; }
+    .g-der-alta    { grid-area: larga2; }
+
+    .g-med-1       { grid-area: apil1; }
+    .g-med-2       { grid-area: apil2; }
+    .g-med-3       { grid-area: alta2; }
+    .g-fondo-ancho { grid-area: larga3; }
+}
+
+/* móvil (también se aplica todo lo de tablet, porque 600px < 900px) */
+@media (max-width: 600px) 
+{
+    /* para flex */
+    /* una foto por fila */
+    .galeria-flex > .flex-item.f-pequena,
+    .galeria-flex > .flex-item.f-ancha-top,
+    .galeria-flex > .flex-item.f-grande,
+    .galeria-flex > .flex-item.f-alta,
+    .galeria-flex > .flex-item.f-corta,
+    .galeria-flex > .flex-item.f-ancha-bottom 
+    {
+        flex: 0 0 100%;
+        height: 200px;
+    }
+
+    .galeria-flex > .flex-item.f-grande,
+    .galeria-flex > .flex-item.f-alta 
+    {
+        height: 300px;
+    }
+
+    /* al ir una foto por fila ya no hay huecos que evitar:
+       anulo el order de tablet y las fotos siguen el orden del HTML */
+    .galeria-flex > .flex-item:nth-child(n) 
+    {
+        order: 0;
+    }
+
+
+    /* para grid */
+    .galeria-grid 
+    {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        grid-template-areas:
+            "larga1"
+            "alta1"
+            "peq1"
+            "peq2"
+            "larga2"
+            "apil1"
+            "apil2"
+            "alta2"
+            "larga3";
+    }
+
+    /* alturas de cada tarjeta (las filas son auto) */
+    .galeria-grid > .grid-item 
+    {
+        height: 200px;
+    }
+
+    .galeria-grid > .g-mini-1,
+    .galeria-grid > .g-mini-2,
+    .galeria-grid > .g-centro-rect 
+    {
+        height: 150px;
+    }
+
+    .galeria-grid > .g-izq-grande,
+    .galeria-grid > .g-med-3,
+    .galeria-grid > .g-fondo-ancho 
+    {
+        height: 290px;
+    }
+}
+/* 
+    Comentario sobre el trabajo 
+
+    En lo personal me ha sido muchísimo más fácil realizar la parte con flexbox, aunque tengas que estar pendiente de que la suma total del tamaño de los div den 100%, una vez los entiendes me resultó más cómodo pero también es verdad que intenté que en una misma fila no hubiese algun div encima de otro para no tener que crear un contenedor que tuviera estos elementos dentro. Por el lado de grid era más automático en el sentido de que no teníamos que calcular nada, el mismo grid tenia en cuenta el gap entre las mismas imagenes. El resultado final entre ambas galerías me gustó más la de grid porque siendo que quedan mejor integradas y da más la sensación de un "conjunto" que en flexbox. Como resumen podría decir que flexbox me resultó más cómodo pero el resultado con grid es más completo, sobre todo por las formas pequeñas que se integran dentro de las fotos grandes. 
+
+*/
